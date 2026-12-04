@@ -1,3 +1,5 @@
+## Watch Demo video [![Watch the demo](./video-demo/video-thumbnail.png)](the link you copied here)
+
 # EventFlow: A Web-Based Event Ticket Management System
 
 **EventFlow** is a web application developed to support event discovery, event administration, ticket reservation, payment processing simulation, and secure ticket download management. The system is implemented using PHP and MySQL and follows a structured, modular architecture.
