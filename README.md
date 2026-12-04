@@ -1,4 +1,4 @@
-## Watch Demo video [![Watch the demo](./video-demo/video-thumbnail.png)](the link you copied here)
+## Watch Demo video [![Watch the demo](./video-demo/video-thumbnail.png)](https://drive.google.com/file/d/13KkQbniJzfajPCSRGP7HmklMHSVe8jb1/view?usp=drive_link)
 
 # EventFlow: A Web-Based Event Ticket Management System
 
