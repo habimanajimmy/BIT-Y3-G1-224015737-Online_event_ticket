@@ -8,7 +8,7 @@
                 <a href="<?= routeUrl('dashboard') ?>">Dashboard</a>
                 <a href="<?= routeUrl('event-create') ?>">Create Event</a>
             <?php endif; ?>
-            <span class="nav-user">Hi, <?= esc($_SESSION['user']['username']) ?></span>
+            <a class="nav-user" href="<?= routeUrl('account') ?>">Hi, <?= esc($_SESSION['user']['username']) ?></a>
             <a class="logout-button" href="<?= routeUrl('logout') ?>" onclick="return confirm('Are you sure you want to log out?');">Logout</a>
         <?php else: ?>
             <a href="<?= routeUrl('login') ?>">Sign In</a>

@@ -28,4 +28,46 @@ class User
         $user = $this->findByEmail($email);
         return $user && password_verify($password, $user['password_hash']) ? $user : null;
     }
+
+    public function findById(int $userId): ?array
+    {
+        $stmt = $this->db->prepare('SELECT * FROM users WHERE user_id = ? LIMIT 1');
+        $stmt->execute([$userId]);
+        $row = $stmt->fetch();
+        return $row ?: null;
+    }
+
+    public function updateUsername(int $userId, string $username): array
+    {
+        $stmt = $this->db->prepare('SELECT user_id FROM users WHERE username = ? AND user_id <> ? LIMIT 1');
+        $stmt->execute([$username, $userId]);
+        if ($stmt->fetch()) return ['ok' => false, 'error' => 'Username already taken.'];
+
+        $stmt = $this->db->prepare('UPDATE users SET username = ? WHERE user_id = ?');
+        $stmt->execute([$username, $userId]);
+        return ['ok' => true];
+    }
+
+    public function deleteAccount(int $userId): bool
+    {
+        $this->db->beginTransaction();
+        try {
+            $user = $this->findById($userId);
+            if (!$user) {
+                $this->db->rollBack();
+                return false;
+            }
+
+            $stmt = $this->db->prepare('DELETE FROM tickets WHERE LOWER(attendee_email) = LOWER(?)');
+            $stmt->execute([$user['email']]);
+            $stmt = $this->db->prepare('DELETE FROM users WHERE user_id = ?');
+            $stmt->execute([$userId]);
+
+            $this->db->commit();
+            return true;
+        } catch (Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
+        }
+    }
 }

@@ -10,6 +10,7 @@ try {
         case 'login': require_once __DIR__.'/../app/controllers/AuthController.php'; (new AuthController($db))->login(); break;
         case 'register': require_once __DIR__.'/../app/controllers/AuthController.php'; (new AuthController($db))->register(); break;
         case 'logout': require_once __DIR__.'/../app/controllers/AuthController.php'; (new AuthController($db))->logout(); break;
+        case 'account': require_once __DIR__.'/../app/controllers/AccountController.php'; (new AccountController($db))->settings(); break;
         case 'events': require_once __DIR__.'/../app/controllers/EventController.php'; (new EventController($db))->index(); break;
         case 'event-create': require_once __DIR__.'/../app/controllers/EventController.php'; (new EventController($db))->create(); break;
         case 'event-details': require_once __DIR__.'/../app/controllers/EventController.php'; (new EventController($db))->details(); break;

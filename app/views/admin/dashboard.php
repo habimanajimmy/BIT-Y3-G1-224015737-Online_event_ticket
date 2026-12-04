@@ -43,10 +43,10 @@
     <h3>Recent payments</h3>
     <div class="table-wrap">
         <table>
-            <thead><tr><th>Attendee</th><th>Event</th><th>Ticket</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead>
+            <thead><tr><th>Attendee</th><th>Event</th><th>Ticket</th><th>Amount</th><th>Status</th><th>Payment Time</th><th>Reference</th></tr></thead>
             <tbody>
             <?php if (!$payments): ?>
-                <tr><td colspan="6">No payments found.</td></tr>
+                <tr><td colspan="7">No payments found.</td></tr>
             <?php else: ?>
                 <?php foreach ($payments as $payment): ?>
                     <tr>
@@ -55,6 +55,7 @@
                         <td><?= esc($payment['ticket_code']) ?></td>
                         <td><?= esc(formatFrw($payment['amount'])) ?></td>
                         <td><span class="badge"><?= esc($payment['payment_status']) ?></span></td>
+                        <td><?= !empty($payment['paid_at']) ? esc(date('M j, Y · g:i A', strtotime($payment['paid_at']))) : 'Not paid' ?></td>
                         <td><?= esc($payment['transaction_reference']) ?></td>
                     </tr>
                 <?php endforeach; ?>

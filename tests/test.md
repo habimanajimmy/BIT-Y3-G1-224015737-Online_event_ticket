@@ -37,6 +37,8 @@ The testing plan covers:
 - Ticket reservation and capacity control
 - Checkout and payment records
 - Ticket ownership and download authorization
+- Booking and payment timestamps
+- Username editing and account deletion
 - CSRF and route protection
 - Countdown behavior
 - Responsive interface behavior
@@ -77,6 +79,11 @@ The testing plan covers:
 | TC-28 | Responsive Layout | Test the interface at desktop, tablet, and mobile widths. | Content remains accessible without unintended horizontal overflow. | [ ] |
 | TC-29 | Administrator Dashboard | Sign in as `admin` and open the dashboard. | System-wide events, tickets, revenue, and payment records are displayed. | [ ] |
 | TC-30 | Organizer Dashboard | Sign in as an organizer and open the dashboard. | Only the organizer's event and payment records are included. | [ ] |
+| TC-31 | Username Editing | Select the username in the navigation, enter a unique valid name, and save. | The username is updated in the database and navigation, and a success message appears. | [ ] |
+| TC-32 | Duplicate Username | Attempt to change a username to one already registered by another account. | The update is rejected and a duplicate-username error is displayed. | [ ] |
+| TC-33 | Account Deletion | Open account settings and confirm Delete My Account. | The account and its associated ticket records are removed and the session is ended. | [ ] |
+| TC-34 | Booking Timestamp | Reserve a ticket, then open My Tickets. | The page displays a formatted ticket booking date and time. | [ ] |
+| TC-35 | Payment Timestamp | Complete checkout, then open My Tickets and the administrator dashboard. | The formatted successful payment date and time are displayed in both locations. | [ ] |
 
 ## 6. Database Validation
 
@@ -94,6 +101,9 @@ The tester should verify:
 - Ticket status is changed to `paid` after successful checkout.
 - Payment status is stored as `successful` after checkout.
 - Deleted events do not leave inconsistent dependent records.
+- `tickets.created_at` records the reservation date and time.
+- `payments.paid_at` records the successful payment date and time.
+- Account deletion removes the user's associated ticket records when that behavior is confirmed.
 
 ## 7. PHP Syntax Validation
 
@@ -105,6 +115,7 @@ Execute the following commands from the project root using XAMPP PHP:
 & "C:\xampp\php\php.exe" -l app\controllers\EventController.php
 & "C:\xampp\php\php.exe" -l app\controllers\TicketController.php
 & "C:\xampp\php\php.exe" -l app\controllers\PaymentController.php
+& "C:\xampp\php\php.exe" -l app\controllers\AccountController.php
 & "C:\xampp\php\php.exe" -l app\models\User.php
 & "C:\xampp\php\php.exe" -l app\models\Event.php
 & "C:\xampp\php\php.exe" -l app\models\Ticket.php
@@ -126,6 +137,8 @@ The following checks are required:
 | Session Protection | Access protected pages after logout. | User is redirected to login. |
 | Event Authorization | Attempt cross-organizer event modification. | Operation is denied. |
 | Ticket Authorization | Attempt cross-user ticket download. | Ticket is not disclosed or downloaded. |
+| Account Authorization | Sign in, edit only the current session user's account, and confirm deletion. | Another user's account cannot be modified or deleted through direct requests. |
+| Account Deletion | Confirm account deletion through the account settings page. | Associated ticket records are removed and the session is destroyed. |
 | Output Safety | Enter HTML or script syntax in text fields. | The value is escaped and not executed as browser markup. |
 
 ## 9. Usability and Presentation Verification
@@ -154,6 +167,8 @@ The following checks are required:
 | Responsive Interface |  |  |  |  |
 | PHP Syntax |  |  |  |  |
 | Security Controls |  |  |  |  |
+| Account Management |  |  |  |  |
+| Timestamp Display |  |  |  |  |
 
 ## 11. Acceptance Criteria
 

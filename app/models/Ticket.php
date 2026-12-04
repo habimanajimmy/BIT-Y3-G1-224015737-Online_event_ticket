@@ -24,7 +24,7 @@ class Ticket
     public function findByEmail(string $email): array
     {
         $stmt = $this->db->prepare("SELECT t.*, e.title,e.venue,e.event_date,e.price,
-                                           p.payment_status,p.transaction_reference,p.amount
+                                           p.payment_status,p.transaction_reference,p.amount,p.paid_at
                                     FROM tickets t
                                     INNER JOIN events e ON e.event_id=t.event_id
                                     LEFT JOIN payments p ON p.ticket_id=t.ticket_id

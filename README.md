@@ -50,6 +50,8 @@ The principal objectives of the project are:
 - Password hashing using the PHP password API
 - Session-based authentication
 - CSRF token validation for protected forms
+- Username editing and duplicate-name validation
+- Permanent account deletion with associated ticket removal
 
 ### Event Management
 
@@ -68,6 +70,8 @@ The principal objectives of the project are:
 - Checkout workflow
 - Payment record generation
 - Reserved, paid, cancelled, and refunded ticket states
+- Ticket booking timestamps
+- Payment timestamps in ticket history and the administrator dashboard
 - Owner-specific ticket history
 - Downloadable text ticket file for confirmed paid tickets
 - Ticket status timeline
@@ -183,7 +187,8 @@ http://localhost/event_ticket_project/public/index.php
 3. Browse events from the event listing page.
 4. Open an event and complete ticket purchase.
 5. Submit the checkout form to generate a payment record.
-6. Open **My Tickets** to view and download a confirmed ticket.
+6. Open **My Tickets** to view booking and payment times, ticket status, and download a confirmed ticket.
+7. Select the username in the navigation to edit the username or delete the account.
 
 ## Default Administrator Account
 
@@ -225,6 +230,8 @@ Manual test procedures are documented in [`tests/test.md`](tests/test.md). The t
 - Event CRUD operations
 - Ticket reservation and capacity
 - Checkout and payment state
+- Booking and payment timestamps
+- Username editing and account deletion
 - Ticket ownership and download security
 - CSRF protection
 - Responsive layout

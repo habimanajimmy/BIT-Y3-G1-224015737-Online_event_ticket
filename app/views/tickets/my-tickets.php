@@ -41,6 +41,10 @@
                         <p class="muted">Complete payment to receive your ticket code.</p>
                         <a class="btn btn-green" href="<?= routeUrl('checkout&ticket=' . (int)$ticket['ticket_id']) ?>">Proceed to Payment</a>
                     <?php endif; ?>
+                    <p class="muted" style="margin-top:10px">
+                        <strong>Booked:</strong> <?= date('M j, Y · g:i A', strtotime($ticket['created_at'])) ?><br>
+                        <strong>Paid:</strong> <?= !empty($ticket['paid_at']) ? date('M j, Y · g:i A', strtotime($ticket['paid_at'])) : 'Not yet paid' ?>
+                    </p>
                 </div>
             </div>
             <div class="ticket-timeline" aria-label="Ticket status timeline">
